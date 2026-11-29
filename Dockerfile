@@ -16,7 +16,7 @@ RUN apk add --no-cache \
   zstd-static zstd-dev xz-static xz-dev \
   zlib-static zlib-dev bzip2-static bzip2-dev \
   libunistring-static libunistring-dev gpgme-dev \
-  gettext lzip flex texinfo wget \
+  gettext gettext-dev lzip flex texinfo wget \
   libgpg-error-static libgpg-error-dev \
   libassuan-static libassuan-dev openssl-dev openssl-libs-static \
   libpsl-static libpsl-dev git libtool autoconf automake \
