@@ -34,8 +34,8 @@ make install
 
 # libmicrohttpd
 cd $WORKSPACE
-curl -sL https://ftp.gnu.org/gnu/libmicrohttpd/libmicrohttpd-1.0.2.tar.gz | tar x --gzip
-cd libmicrohttpd-1.0.2
+curl -sL https://ftp.gnu.org/gnu/libmicrohttpd/libmicrohttpd-1.0.11.tar.gz | tar x --gzip
+cd libmicrohttpd-1.0.11
 LDFLAGS="-static --static -no-pie -s" ./configure --prefix=/usr
 make
 make install
@@ -46,8 +46,9 @@ git clone https://gitlab.com/rockdaboot/libhsts
 cd libhsts
 autoreconf -fi
 LDFLAGS="-static --static -no-pie -s" ./configure --prefix=/usr
-make
-make install
+make -C include && make -C src
+make -C include install && make -C src install
+make install-pkgconfigDATA
 
 # wget2
 cd $WORKSPACE
