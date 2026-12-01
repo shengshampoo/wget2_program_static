@@ -25,4 +25,4 @@ RUN apk add --no-cache \
 ENV XZ_OPT=-e9
 COPY build-static-wget2.sh build-static-wget2.sh
 RUN chmod +x ./build-static-wget2.sh
-RUN bash ./build-static-wget2.sh
+RUN bash ./build-static-wget2.sh || (cat /tmp/workspace/wget2/config.log && exit 1)
