@@ -50,6 +50,14 @@ make -C include && make -C src
 make -C include install && make -C src install
 make install-pkgconfigDATA
 
+# gpgmepp
+cd $WORKSPACE
+curl -sL https://www.gnupg.org/ftp/gcrypt/gpgme/gpgme-2.3.1.tar.bz2 | tar x --bzip
+cd gpgme-2.3.1
+LDFLAGS="-static --static -no-pie -s" ./configure --prefix=/usr --enable-static --disable-shared --enable-languages=cpp
+make
+cp lang/cpp/src/.libs/libgpgmepp.a /usr/lib/
+
 # wget2
 cd $WORKSPACE
 git clone https://github.com/rockdaboot/wget2
