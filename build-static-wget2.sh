@@ -26,7 +26,7 @@ ninja install
 
 # lzlib
 cd $WORKSPACE
-curl -sL https://download.savannah.gnu.org/releases/lzip/lzlib/lzlib-1.16.tar.gz | tar x --gzip
+curl -sL https://download.savannah.gnu.org/releases/lzip/lzlib/lzlib-1.16.tar.lz | tar x --lzip
 cd lzlib-1.16
 LDFLAGS="-static --static -no-pie -s" ./configure --prefix=/usr
 make
