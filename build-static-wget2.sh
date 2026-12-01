@@ -52,11 +52,13 @@ make install-pkgconfigDATA
 
 # gpgmepp
 cd $WORKSPACE
-curl -sL https://www.gnupg.org/ftp/gcrypt/gpgme/gpgme-2.3.1.tar.bz2 | tar x --bzip
-cd gpgme-2.3.1
-LDFLAGS="-static --static -no-pie -s" ./configure --prefix=/usr --enable-static --disable-shared --enable-languages=cpp
-make
-cp lang/cpp/src/.libs/libgpgmepp.a /usr/lib/
+curl -sL https://www.gnupg.org/ftp/gcrypt/gpgmepp/gpgmepp-2.2.0.tar.xz | tar x --xz
+cd gpgme-2.2.0
+mkdir build
+cd build
+cmake -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=MinSizeRel -DBUILD_SHARED_LIBS=OFF ..
+ninja
+ninja install
 
 # wget2
 cd $WORKSPACE
