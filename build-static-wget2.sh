@@ -66,7 +66,7 @@ git clone https://github.com/rockdaboot/wget2
 cd wget2
 git clone --recursive https://github.com/coreutils/gnulib.git
 ./bootstrap
-LDFLAGS="-static --static -no-pie -s -lidn2 -lunistring -lbrotlienc -lbrotlidec -lbrotlicommon -lgpgmepp -lgpgme -lgpg-error -lassuan"  ./configure --with-ssl=openssl --with-lzma --with-gpgme --prefix=/usr/local/wget2mm --with-bzip2 --enable-manylibs --disable-shared
+LDFLAGS="-static --static -no-pie -s" LIBS="-Wl,--start-group -lidn2 -lunistring -lbrotlienc -lbrotlidec -lbrotlicommon -lgpgmepp -lgpgme -lgpg-error -lassuan -Wl,--end-group" ./configure --with-ssl=openssl --with-lzma --with-gpgme --prefix=/usr/local/wget2mm --with-bzip2 --enable-manylibs --disable-shared
 make
 make install
 
